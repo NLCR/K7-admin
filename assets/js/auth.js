@@ -198,7 +198,7 @@ const Auth = (() => {
 
   // ── PKCE ──────────────────────────────────────────────────────────────────
   // crypto.subtle je dostupné POUZE na HTTPS nebo localhost.
-  // Na http:// (např. interní IP) používáme SHA-256 bez Web Crypto API.
+  // Na http:// používáme SHA-256 bez Web Crypto API.
 
   function _generateCodeVerifier() {
     // crypto.getRandomValues funguje i na HTTP (není součástí "secure context")

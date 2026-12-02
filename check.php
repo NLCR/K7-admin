@@ -1,7 +1,6 @@
 <?php
 /**
  * check.php — diagnostika K7 API dostupnosti
- * Otevřít: http://<adresa-serveru>/k7_v2/check.php
  */
 require_once __DIR__ . '/config.php';
 header('Content-Type: text/plain; charset=utf-8');
@@ -59,7 +58,6 @@ tc("$adminBase/search/api/admin/v7.0/rights/licenses",               "admin/lice
 tc("$adminBase/admin/api/v7.0/processes",                             "processes");
 echo "\n";
 
-// Direct IP test (admin-api.prod-k7.nkp.cz → IP z DNS)
 $ip = gethostbyname('admin-api.prod-k7.nkp.cz');
 if ($ip !== 'admin-api.prod-k7.nkp.cz' && $ip !== '127.0.0.1') {
     echo "--- Direct IP test ($ip)\n";

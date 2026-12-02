@@ -64,7 +64,6 @@ Akce u dokumentů respektují práva pro konkrétní PID; hromadné operace ově
 | Statistiky a aktivita | `a_statistics` |
 
 Každá proxy používá společnou kontrolu v `permissions.php` a předává pouze token uživatele.
-Sdílené hodnoty `K7_ADMIN_USER`, `K7_ADMIN_PASS` a `K7_ADMIN_COOKIE` se pro API požadavky nepoužívají.
 Povoleny jsou jen instance z `dbkram.json` nebo výchozí `K7_API_BASE`. Zamítnuté ověření ani chyba API nepovolí operaci.
 Lokální seznamy ověřují oprávnění proti instanci uložené u seznamu; jiné knihovně nelze upravit seznam změnou ID.
 Instance bez přihlášení umožňuje veřejné vyhledávání. Administrátorské akce zůstávají skryté a server je odmítá.

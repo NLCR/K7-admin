@@ -119,8 +119,7 @@ if (isset($_GET['proxy'])) {
       </p>
       <code style="display:block;background:var(--ink-4);padding:8px 12px;border-radius:6px;
         font-size:.8rem;color:var(--teal);word-break:break-all">
-        http://&lt;adresa-serveru&gt;/*<br>
-        nebo přesně: http://&lt;adresa-serveru&gt;/k7_v2/
+        http://<?= htmlspecialchars($_SERVER['HTTP_HOST'] ?? '') ?>/*
       </code>
     </div>
     <div style="background:var(--ink-3);border-radius:8px;padding:16px;margin-bottom:14px">
@@ -130,7 +129,7 @@ if (isset($_GET['proxy'])) {
       </p>
       <code style="display:block;background:var(--ink-4);padding:8px 12px;border-radius:6px;
         font-size:.8rem;color:var(--teal)">
-        http://&lt;adresa-serveru&gt;
+        http://<?= htmlspecialchars($_SERVER['HTTP_HOST'] ?? '') ?>
       </code>
     </div>
     <div style="background:var(--ink-3);border-radius:8px;padding:16px;margin-bottom:18px">
