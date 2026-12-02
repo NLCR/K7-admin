@@ -1,0 +1,4 @@
+<?php
+// Zkopírujte jako config.local.php (není v gitu) a doplňte interní adresy.
+// define('K7_AUTHOR_API', 'http://<interní-adresa>/api/aut/');
+// define('APP_URL',       'http://<interní-adresa>/k7_v2/');   // pro kc-callback.php
