@@ -340,7 +340,7 @@ const API = (() => {
 
   async function getAuthorInfo(name, birth, dead) {
     const base = window.K7Config.authorApi;
-    const url = new URL(base);
+    const url = new URL(base, window.location.href);
     url.searchParams.set('aut', name);
     if (birth) url.searchParams.set('birth', birth);
     if (dead !== undefined) url.searchParams.set('dead', dead ? 'true' : 'false');

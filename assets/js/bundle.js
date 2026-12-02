@@ -14,7 +14,7 @@ window.K7Config = {
   apiBase:      document.getElementById('apiBaseInput')?.value    || 'https://admin-api.prod-k7.nkp.cz',
   adminApiBase: document.getElementById('apiBaseInput')?.value    || 'https://admin-api.prod-k7.nkp.cz',
   publicBase:   document.getElementById('publicBaseInput')?.value || 'https://kramerius7.nkp.cz',
-  authorApi:    '/api/aut/',
+  authorApi:    document.getElementById('authorApiInput')?.value || 'authors-api.php',
   keycloak: {
     url:    document.getElementById('kcUrlInput')?.value    || 'https://eduid.kramerius7.nkp.cz',
     realm:  document.getElementById('kcRealmInput')?.value  || 'kramerius',
@@ -1333,7 +1333,7 @@ var API = (() => {
 
   async function getAuthorInfo(name, birth, dead) {
     const base = window.K7Config.authorApi;
-    const url = new URL(base);
+    const url = new URL(base, window.location.href);
     url.searchParams.set('aut', name);
     if (birth) url.searchParams.set('birth', birth);
     if (dead !== undefined) url.searchParams.set('dead', dead ? 'true' : 'false');
@@ -2321,13 +2321,13 @@ var AuthorModal = (() => {
     UI.openModal('authorModalBg');
 
     // Extrahuj čisté jméno bez dat ("Šálek, Jan, 1934-" → "Šálek, Jan")
-    const birthMatch = name.match(/[,\s]+(\d{4})/);
-    const birth      = birthMatch ? birthMatch[1] : null;
-    const cleanName  = name.replace(/[,\s]*\d{4}[-–]?\d{0,4}\s*$/, '').replace(/[,\s]+$/, '').trim();
+    const dates = name.match(/[,\s]+(?:(\d{4})(?:\s*[-–—]\s*\d{0,4})?|[-–—]\s*\d{4})\s*$/);
+    const birth = dates?.[1] || null;
+    const cleanName = dates ? name.slice(0, dates.index).replace(/[,\s]+$/, '') : name;
 
     try {
-      const data = await API.getAuthorInfo(cleanName, birth, null);
-      _render(data, name, cleanName);
+      const data = await API.getAuthorInfo(cleanName, birth);
+      _render(data, name);
     } catch (e) {
       document.getElementById('authorSub').textContent = '';
       document.getElementById('authorBody').innerHTML = `
@@ -2337,10 +2337,16 @@ var AuthorModal = (() => {
     }
   }
 
-  function _render(data, originalName, cleanName) {
+  function _render(data, originalName) {
     // API vrací: { search, count, results: [...] }
     const results = data?.results || (Array.isArray(data) ? data : [data]);
     const info    = results[0] || {};
+
+    if (!results.length) {
+      document.getElementById('authorSub').textContent = '';
+      document.getElementById('authorBody').innerHTML = '<p>Autorita nebyla nalezena.</p>' + _extLinks(originalName);
+      return;
+    }
 
     document.getElementById('authorSub').textContent = info.autid || info.id || '';
 
@@ -2362,7 +2368,7 @@ var AuthorModal = (() => {
       html += results.slice(1, 6).map(r => `
         <div style="background:var(--ink-3);border-radius:var(--r);padding:9px 13px;font-size:.85rem;margin-bottom:6px">
           <span style="color:var(--white);font-weight:600">${UI.esc(r.name || '')}</span>
-          ${r.birth_date ? `<span style="color:var(--mist);margin-left:8px">${r.birth_date}–${r.death_date || ''}</span>` : ''}
+          ${r.birth_date ? `<span style="color:var(--mist);margin-left:8px">${UI.esc(r.birth_date)}–${UI.esc(r.death_date || '')}</span>` : ''}
           ${r.bio ? `<div style="color:var(--mist);font-size:.8rem;margin-top:4px">${UI.esc(UI.truncate(r.bio, 120))}</div>` : ''}
         </div>`).join('');
     }

@@ -9,7 +9,7 @@ window.K7Config = {
   apiBase:      document.getElementById('apiBaseInput')?.value    || 'https://admin-api.prod-k7.nkp.cz',
   adminApiBase: document.getElementById('apiBaseInput')?.value    || 'https://admin-api.prod-k7.nkp.cz',
   publicBase:   document.getElementById('publicBaseInput')?.value || 'https://kramerius7.nkp.cz',
-  authorApi:    '/api/aut/',
+  authorApi:    document.getElementById('authorApiInput')?.value || 'authors-api.php',
   keycloak: {
     url:    document.getElementById('kcUrlInput')?.value    || 'https://eduid.kramerius7.nkp.cz',
     realm:  document.getElementById('kcRealmInput')?.value  || 'kramerius',

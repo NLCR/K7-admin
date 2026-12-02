@@ -3,7 +3,7 @@
 require_once __DIR__ . '/permissions.php';
 
 function ipban_db(): PDO {
-    $path = defined('K7_IP_BAN_DB') ? K7_IP_BAN_DB : '/var/lib/nginx/k7-admin/ip-bans.sqlite';
+    $path = K7_IP_BAN_DB;
     $directory = dirname($path);
     if (is_link($directory) || is_link($path)) throw new RuntimeException('Adresář databáze nesmí být symbolický odkaz.');
     if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
@@ -19,6 +19,10 @@ function ipban_db(): PDO {
         $db = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
     } finally { umask($oldMask); }
     $db->exec('PRAGMA busy_timeout=5000');
+    if ($db->query('PRAGMA journal_mode=WAL')->fetchColumn() !== 'wal') {
+        throw new RuntimeException('Databáze zákazů nepodporuje režim WAL.');
+    }
+    $db->exec('PRAGMA synchronous=FULL');
     $db->exec('PRAGMA foreign_keys=ON');
     $db->exec('CREATE TABLE IF NOT EXISTS ip_bans (
         id INTEGER PRIMARY KEY AUTOINCREMENT, instance TEXT NOT NULL, ip TEXT NOT NULL,

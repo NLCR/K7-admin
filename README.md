@@ -195,3 +195,16 @@ Tento příklad vyhodnocuje celý 11. listopad 2026 v Praze. Parametry je potře
 - ✅ UUID Analyzátor
 - ✅ Statistiky s grafy (denní/měsíční/roční přírůstky, modely, licence)
 - ✅ Export CSV
+
+## Autority z Alephu
+
+Dialog autora vyhledává v lokální SQLite databázi, kterou udržuje sklízeč sady AUT. Během první plné sklizně se chybějící jména dohledávají v původním API. Po dokončení první plné sklizně se všechny dotazy vyřizují lokálně.
+
+Výchozí cesta `/var/lib/nginx/k7-admin/authors.sqlite` se dá změnit proměnnou `K7_AUTHORS_DB`. Pro zákazy IP lze stejným způsobem nastavit `K7_IP_BAN_DB`. Sklízeč i PHP-FPM na tomto serveru používají uživatele `nginx`.
+
+- `authors-api.php?status=1` vrací počet uložených autorit a průběh sklizně.
+- `sudo -u nginx php scripts/harvest-aut.php --status` vypíše stav v terminálu.
+- `sudo -u nginx php scripts/harvest-aut.php --incremental-only` provede změny od poslední úspěšné sklizně. Cron `/etc/cron.d/k7-authorities` jej spouští v neděli ve 03:15 v časové zóně Europe/Prague.
+- `K7_AUTHOR_API` nastavuje URL dialogu. `K7_AUTHOR_FALLBACK_API` stanoví URL zálohy pro období první sklizně. `K7_AUTHOR_OAI` nastavuje zdroj OAI-PMH.
+
+Provozní log sklízeče na tomto serveru je `/var/lib/nginx/k7-admin/harvest-aut.log`. Pokud se první plná sklizeň přeruší restartem serveru, naváže příkaz `sudo -u nginx php scripts/harvest-aut.php --full`. V Kubernetes sklízeč běží ve svém kontejneru vedle webu.

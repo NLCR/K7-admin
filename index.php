@@ -184,6 +184,7 @@ if (isset($_GET['proxy'])) {
                padding:5px 10px;border-radius:6px;font-family:var(--mono);font-size:.72rem;width:280px">
     </div>
     <!-- Hidden inputs — runtime konfig pro JS (přepisuje instances.js) -->
+    <input type="hidden" id="authorApiInput" value="<?= htmlspecialchars(K7_AUTHOR_API, ENT_QUOTES, 'UTF-8') ?>">
     <input type="hidden" id="apiBaseInput"   value="<?= htmlspecialchars(K7_API_BASE) ?>">
     <input type="hidden" id="publicBaseInput" value="<?= htmlspecialchars(K7_PUBLIC_BASE) ?>">
     <input type="hidden" id="appBaseInput" value="<?= rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') ?>/">
